@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3520
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gassupplydistributionoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3520")
+  (:iri-base "https://itonami.cloud/ns/gas-supply-distribution-operations#")
+
+  (class :gas-supply-distribution-operations/GasSupplyCustomer
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-supply-distribution-operations/DomainGovernedArtifact])
+    (:primary-key :gas-supply-distribution-operations/entityId)
+    (:required [:gas-supply-distribution-operations/entityId :gas-supply-distribution-operations/customerName :gas-supply-distribution-operations/serviceAddress :gas-supply-distribution-operations/intakeDate :gas-supply-distribution-operations/isCriticalInfrastructure :gas-supply-distribution-operations/supplyStatus])
+    (:invariant "A SupplySuspensionOrder with lifeSupportGatePassed=false must never be dispatched to field operations.")
+    (:meaning "Enforces hard safety gates preventing disconnection of life-support or critical infrastructure premises."))
+
+  (class :gas-supply-distribution-operations/MeterVerificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-supply-distribution-operations/DomainGovernedArtifact])
+    (:primary-key :gas-supply-distribution-operations/entityId)
+    (:required [:gas-supply-distribution-operations/entityId :gas-supply-distribution-operations/meterSerialNumber :gas-supply-distribution-operations/verificationDate :gas-supply-distribution-operations/verificationResult :gas-supply-distribution-operations/accuracyDeviationPercent :gas-supply-distribution-operations/nextVerificationDue])
+    (:invariant "MeterVerificationRecord.accuracyDeviationPercent must remain within regulatory tolerance or the meter is flagged for replacement.")
+    (:meaning "Defines the contract for meter accuracy thresholds and verification scheduling intervals."))
+
+  (class :gas-supply-distribution-operations/SupplyProvisioningOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-supply-distribution-operations/DomainGovernedArtifact])
+    (:primary-key :gas-supply-distribution-operations/entityId)
+    (:required [:gas-supply-distribution-operations/entityId :gas-supply-distribution-operations/orderDate :gas-supply-distribution-operations/requestedCapacityM3h :gas-supply-distribution-operations/provisioningStatus :gas-supply-distribution-operations/safetyGateCleared :gas-supply-distribution-operations/dispatchDate])
+    (:invariant "Any TelemetryReading with isAnomalous=true must trigger an alert within the defined response window.")
+    (:meaning "Detects anomalous pressure or flow readings that may indicate leaks or supply failures."))
+
+  (class :gas-supply-distribution-operations/SupplySuspensionOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-supply-distribution-operations/DomainGovernedArtifact])
+    (:primary-key :gas-supply-distribution-operations/entityId)
+    (:required [:gas-supply-distribution-operations/entityId :gas-supply-distribution-operations/suspensionDate :gas-supply-distribution-operations/suspensionReason :gas-supply-distribution-operations/lifeSupportGatePassed :gas-supply-distribution-operations/reconnectionEligible :gas-supply-distribution-operations/auditTrailHash])
+    (:invariant "A SupplyProvisioningOrder with safetyGateCleared=false must not have a non-null dispatchDate.")
+    (:meaning "Ensures all supply provisioning orders pass safety review before dispatch."))
+
+  (class :gas-supply-distribution-operations/TelemetryReading
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-supply-distribution-operations/DomainGovernedArtifact])
+    (:primary-key :gas-supply-distribution-operations/entityId)
+    (:required [:gas-supply-distribution-operations/entityId :gas-supply-distribution-operations/readingTimestamp :gas-supply-distribution-operations/pressureBar :gas-supply-distribution-operations/flowRateM3h :gas-supply-distribution-operations/isAnomalous :gas-supply-distribution-operations/sensorId])
+    (:invariant "SupplySuspensionOrder.auditTrailHash must be non-null and verifiable against the decision record chain.")
+    (:meaning "Guarantees cryptographic integrity of decision audit trails for regulatory compliance."))
+
+  (class :gas-supply-distribution-operations/SafetyGateDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:gas-supply-distribution-operations/DomainGovernedArtifact])
+    (:primary-key :gas-supply-distribution-operations/entityId)
+    (:required [:gas-supply-distribution-operations/entityId :gas-supply-distribution-operations/decisionTimestamp :gas-supply-distribution-operations/decisionOutcome :gas-supply-distribution-operations/reviewerId :gas-supply-distribution-operations/justification :gas-supply-distribution-operations/escalationLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An auditable decision record for a hard safety gate review, particularly for disconnection of critical infrastructure."))
+
+  (relation :gas-supply-distribution-operations/customerMeterVerifications
+    (:from :gas-supply-distribution-operations/GasSupplyCustomer)
+    (:to :gas-supply-distribution-operations/MeterVerificationRecord)
+    (:foreign-key :gas-supply-distribution-operations/entityId))
+
+  (relation :gas-supply-distribution-operations/customerProvisioningOrders
+    (:from :gas-supply-distribution-operations/GasSupplyCustomer)
+    (:to :gas-supply-distribution-operations/SupplyProvisioningOrder)
+    (:foreign-key :gas-supply-distribution-operations/entityId))
+
+  (relation :gas-supply-distribution-operations/customerSuspensionOrders
+    (:from :gas-supply-distribution-operations/GasSupplyCustomer)
+    (:to :gas-supply-distribution-operations/SupplySuspensionOrder)
+    (:foreign-key :gas-supply-distribution-operations/entityId))
+
+  (relation :gas-supply-distribution-operations/meterTelemetryReadings
+    (:from :gas-supply-distribution-operations/MeterVerificationRecord)
+    (:to :gas-supply-distribution-operations/TelemetryReading)
+    (:foreign-key :gas-supply-distribution-operations/entityId))
+
+  (relation :gas-supply-distribution-operations/suspensionSafetyGateDecisions
+    (:from :gas-supply-distribution-operations/SupplySuspensionOrder)
+    (:to :gas-supply-distribution-operations/SafetyGateDecision)
+    (:foreign-key :gas-supply-distribution-operations/entityId))
+
+  (action :gas-supply-distribution-operations/register-gas-supply-customer
+    (:target :gas-supply-distribution-operations/GasSupplyCustomer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new gas supply customer record with intake details and critical-infrastructure classification."))
+
+  (action :gas-supply-distribution-operations/conduct-meter-verification
+    (:target :gas-supply-distribution-operations/MeterVerificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a meter inspection result including accuracy deviation and scheduling of next verification."))
+
+  (action :gas-supply-distribution-operations/issue-supply-provisioning-order
+    (:target :gas-supply-distribution-operations/SupplyProvisioningOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a provisioning order for gas supply activation with capacity specification and safety gate tracking."))
+
+  (action :gas-supply-distribution-operations/initiate-supply-suspension
+    (:target :gas-supply-distribution-operations/SupplySuspensionOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a suspension or disconnection order with reason code and life-support safety gate status."))
+
+  (action :gas-supply-distribution-operations/record-telemetry-reading
+    (:target :gas-supply-distribution-operations/TelemetryReading)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a gas pressure and flow telemetry data point with anomaly detection flag."))
+
+  (action :gas-supply-distribution-operations/render-safety-gate-decision
+    (:target :gas-supply-distribution-operations/SafetyGateDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an auditable safety gate decision for a suspension or disconnection order."))
+
+)

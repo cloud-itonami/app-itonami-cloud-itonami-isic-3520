@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-352-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3520",
+  "ontologySha256": "aca494b54a8e508b7c4641c7f33a30d3bc216bc34da01c5e30dae391e155194f",
+  "ontologyMetadataSha256": "b55f8f6ccf0776ea21dd6f51e7a685a2a47bd1f222827d8ef5481ffd8e142d47",
+  "sdkTreeSha256": "1db63e816e180859663cc883c37eb54744af23e7a60a18edc2119d44e39c3871",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "37f4fa38921c794da7350f06badee6ae9facb8933e1a8a11c24f5b1b99bd782a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "52af52a472a29a302c08f904c69771e5fcd7ab82da854e53cb94ffb7ceda4691"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0ba67b5b7ea49b5a0ec49292d9c284bc57c78c4357053a98d4e10bef597b72ac"
+    },
+    {
+      "path": "sdk/ontology/actions/conductMeterVerification.ts",
+      "sha256": "ef5804d25fbad21358c74ce8fdbec73487879c3c69686d72f5e10b8902803d59"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateSupplySuspension.ts",
+      "sha256": "2a8695d533ade275338428bc30290c7240ff1a7d98e9576b340c20c16c2b1349"
+    },
+    {
+      "path": "sdk/ontology/actions/issueSupplyProvisioningOrder.ts",
+      "sha256": "f68d475bc4dc73e3f5fee1c9ddc7af958ad21197b937bf4b70528fa2c242f314"
+    },
+    {
+      "path": "sdk/ontology/actions/recordTelemetryReading.ts",
+      "sha256": "39bdb66ba7c0c592a56ce011eea7d332e91375eb2bd89e6a9cc705a0482e6145"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGasSupplyCustomer.ts",
+      "sha256": "6fc9cc4f3d6d08a6dd0dd1af32f5261feaf007da46e7d265345429378d11d525"
+    },
+    {
+      "path": "sdk/ontology/actions/renderSafetyGateDecision.ts",
+      "sha256": "28ac0adb30290889d689b53f17fbfd66413a6c3f88867569db15c729eb61e02d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "38bcc27b9d4486ea2e75ef41af6399679e2e7ae8cdd283544218adf3764559f5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ab49ff4e5a76e5e4d912ed25168b7249d06917c6ab7acd59c6bdb5cf421da9c2"
+    },
+    {
+      "path": "sdk/ontology/objects/GasSupplyCustomer.ts",
+      "sha256": "e1ab1405e86fb2f7a666c973249875dd2441f6477cf642370fd8e3e8d4060a82"
+    },
+    {
+      "path": "sdk/ontology/objects/MeterVerificationRecord.ts",
+      "sha256": "e202a7e9ae808426482a01f1e1e93da2893f7157893efb2ff3b49fc9234b1be1"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGateDecision.ts",
+      "sha256": "70c762dab60290f2ea7d937129440ae3f74fb9cad79242acd4e2e24125faf782"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyProvisioningOrder.ts",
+      "sha256": "2a2cc082cc097b3494f5b4b882692857a6ddfd13bdf25f46137d896e03fccf60"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplySuspensionOrder.ts",
+      "sha256": "4856f857430ec3c3bcec46164f52add604a4afb9f2bb747cbfb8905801ad97c6"
+    },
+    {
+      "path": "sdk/ontology/objects/TelemetryReading.ts",
+      "sha256": "34269da1c6cfe8cf5f09bc7bc17a996ed7fcfcb70d0a41ffc33e8a1177feb5a2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
