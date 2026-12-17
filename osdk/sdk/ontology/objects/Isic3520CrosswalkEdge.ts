@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GasSupplyCustomer } from './GasSupplyCustomer.js';
-import type { SafetyGateDecision } from './SafetyGateDecision.js';
+import type { Isic3520ConceptNode } from './Isic3520ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplySuspensionOrder {
+export namespace Isic3520CrosswalkEdge {
   export type PropertyKeys =
-    | 'auditTrailHash'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lifeSupportGatePassed'
-    | 'reconnectionEligible'
-    | 'suspensionDate'
-    | 'suspensionReason'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly customer: $SingleLinkAccessor<GasSupplyCustomer>;
-    readonly safetyGateDecisions: SafetyGateDecision.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3520ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditTrailHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditTrailHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace SupplySuspensionOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace SupplySuspensionOrder {
     /**
      *   property status: active
      *
-     *   display name: 'LifeSupportGatePassed'
+     *   display name: 'MappingRelation'
      */
-    readonly lifeSupportGatePassed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReconnectionEligible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reconnectionEligible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuspensionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly suspensionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuspensionReason'
+     *   display name: 'TargetConceptCode'
      */
-    readonly suspensionReason: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SupplySuspensionOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplySuspensionOrder, SupplySuspensionOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3520CrosswalkEdge, Isic3520CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplySuspensionOrder.Props = keyof SupplySuspensionOrder.Props,
-  > = $Osdk.Instance<SupplySuspensionOrder, OPTIONS, K>;
+    K extends keyof Isic3520CrosswalkEdge.Props = keyof Isic3520CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3520CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplySuspensionOrder.Props = keyof SupplySuspensionOrder.Props,
+    K extends keyof Isic3520CrosswalkEdge.Props = keyof Isic3520CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplySuspensionOrder extends $ObjectTypeDefinition {
+export interface Isic3520CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplySuspensionOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3520CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplySuspensionOrder.ObjectSet;
-    props: SupplySuspensionOrder.Props;
-    linksType: SupplySuspensionOrder.Links;
-    strictProps: SupplySuspensionOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SupplySuspensionOrder';
-    description: 'An order to suspend or disconnect gas supply, subject to life-support safety gates.';
-    displayName: 'Supply Suspension Order';
+    objectSet: Isic3520CrosswalkEdge.ObjectSet;
+    props: Isic3520CrosswalkEdge.Props;
+    linksType: Isic3520CrosswalkEdge.Links;
+    strictProps: Isic3520CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3520CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3520 concepts to external registries.';
+    displayName: 'ISIC-3520 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface SupplySuspensionOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      customer: $ObjectMetadata.Link<GasSupplyCustomer, false>;
-      safetyGateDecisions: $ObjectMetadata.Link<SafetyGateDecision, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3520ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditTrailHash'
+       *   display name: 'CanonicalTargetId'
        */
-      auditTrailHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface SupplySuspensionOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface SupplySuspensionOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LifeSupportGatePassed'
+       *   display name: 'MappingRelation'
        */
-      lifeSupportGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReconnectionEligible'
+       *   display name: 'OntologyVerificationState'
        */
-      reconnectionEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuspensionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      suspensionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuspensionReason'
+       *   display name: 'TargetConceptCode'
        */
-      suspensionReason: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SupplySuspensionOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplySuspensionOrder';
+    rid: 'ri.Isic3520CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplySuspensionOrder = {
+export const Isic3520CrosswalkEdge = {
   type: 'object',
-  apiName: 'SupplySuspensionOrder',
+  apiName: 'Isic3520CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplySuspensionOrder',
+    rid: 'ri.Isic3520CrosswalkEdge',
   },
-} satisfies SupplySuspensionOrder & { internalDoNotUseMetadata: { rid: string } } as SupplySuspensionOrder;
+} satisfies Isic3520CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3520CrosswalkEdge;
